@@ -251,6 +251,187 @@
   }
 }
 
+.wrapupSection {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+
+  .wrapupTitle {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-lg;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+
+    .icon {
+      font-size: $font-size-xl;
+    }
+
+    .badge {
+      margin-left: auto;
+      padding: 4rpx 16rpx;
+      background: rgba(245, 63, 63, 0.1);
+      color: $color-error;
+      font-size: $font-size-xs;
+      border-radius: $radius-xs;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  .wrapupTabs {
+    display: flex;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+
+    .wt {
+      padding: $spacing-sm $spacing-md;
+      border-radius: $radius-button;
+      font-size: $font-size-sm;
+      background: $color-bg-hover;
+      color: $color-text-secondary;
+      transition: all $transition-base;
+
+      &.active {
+        background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+        color: $color-text-white;
+        font-weight: $font-weight-semibold;
+      }
+
+      .count {
+        font-weight: $font-weight-bold;
+        margin-left: 4rpx;
+      }
+    }
+  }
+
+  .wrapupList {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+  }
+
+  .wrapupItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-md;
+    background: $color-bg-hover;
+    border-radius: $radius-md;
+    transition: all $transition-base;
+
+    &:active {
+      background: $color-bg-primary;
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      flex: 1;
+      min-width: 0;
+
+      .avatar {
+        width: 64rpx;
+        height: 64rpx;
+        border-radius: 50%;
+        background: linear-gradient(135deg, $color-primary-light, $color-primary);
+        color: $color-text-white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        flex-shrink: 0;
+
+        &.order {
+          border-radius: $radius-md;
+          font-size: 20rpx;
+          background: linear-gradient(135deg, $color-gold, #E6A23C);
+        }
+
+        &.premium {
+          background: linear-gradient(135deg, $color-grade-premium, #E05050);
+        }
+
+        &.first {
+          background: linear-gradient(135deg, $color-grade-first, #FF9999);
+        }
+      }
+
+      .info {
+        flex: 1;
+        min-width: 0;
+
+        .name {
+          font-size: $font-size-md;
+          font-weight: $font-weight-medium;
+          color: $color-text-primary;
+          @include text-ellipsis;
+          display: block;
+        }
+
+        .sub {
+          font-size: $font-size-xs;
+          color: $color-text-tertiary;
+          margin-top: 2rpx;
+        }
+      }
+    }
+
+    .right {
+      text-align: right;
+      flex-shrink: 0;
+
+      .amount {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        color: $color-saffron;
+      }
+
+      .hint {
+        font-size: $font-size-xs;
+        color: $color-error;
+        margin-top: 2rpx;
+      }
+    }
+  }
+
+  .emptyTip {
+    text-align: center;
+    padding: $spacing-xl 0;
+    color: $color-text-tertiary;
+    font-size: $font-size-sm;
+
+    .icon {
+      font-size: 64rpx;
+      display: block;
+      margin-bottom: $spacing-sm;
+    }
+  }
+
+  .settleAllBtn {
+    @include button-reset;
+    margin-top: $spacing-md;
+    width: 100%;
+    height: $button-height-md;
+    border-radius: $radius-button;
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    color: $color-text-white;
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    transition: all $transition-base;
+
+    &:active {
+      transform: scale(0.99);
+      opacity: 0.9;
+    }
+  }
+}
+
 .summaryCard {
   background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
   border-radius: $radius-lg;

@@ -4,6 +4,444 @@
   min-height: 100vh;
   background: $color-bg-page;
   padding-bottom: $spacing-xl;
+
+  &.singleMode {
+    padding-bottom: 200rpx;
+  }
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: $radius-button;
+  color: $color-text-white;
+  font-size: $font-size-sm;
+  margin-bottom: $spacing-md;
+}
+
+.singleOrderCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+
+  .orderTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $spacing-xl;
+    padding-bottom: $spacing-lg;
+    border-bottom: 1rpx solid $color-divider;
+
+    .orderNoWrap {
+      .orderNo {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        color: $color-text-primary;
+        display: block;
+        margin-bottom: $spacing-xs;
+      }
+
+      .orderDate {
+        font-size: $font-size-sm;
+        color: $color-text-tertiary;
+      }
+    }
+
+    .statusBadge {
+      padding: 8rpx 24rpx;
+      border-radius: $radius-round;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+
+      &.待发货 { background: rgba(22, 93, 255, 0.1); color: $color-info; }
+      &.已发货 { background: rgba(250, 173, 20, 0.1); color: $color-gold; }
+      &.已完成 { background: rgba(0, 180, 42, 0.1); color: $color-success; }
+      &.已取消 { background: rgba(134, 144, 156, 0.1); color: $color-text-tertiary; }
+    }
+  }
+
+  .customerSection {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-xl;
+
+    .customerIcon {
+      width: 88rpx;
+      height: 88rpx;
+      border-radius: $radius-lg;
+      background: linear-gradient(135deg, $color-primary-light, $color-primary);
+      color: $color-text-white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40rpx;
+      flex-shrink: 0;
+    }
+
+    .customerInfo {
+      flex: 1;
+      min-width: 0;
+
+      .customerName {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $color-text-primary;
+        display: block;
+        margin-bottom: 4rpx;
+      }
+
+      .customerTag {
+        display: inline-block;
+        padding: 2rpx 12rpx;
+        background: $color-bg-primary;
+        color: $color-primary;
+        font-size: $font-size-xs;
+        border-radius: $radius-xs;
+      }
+    }
+  }
+
+  .productSection {
+    background: $color-bg-primary;
+    border-radius: $radius-md;
+    padding: $spacing-lg;
+    margin-bottom: $spacing-xl;
+
+    .productRow {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+
+      .gradeBadge {
+        width: 100rpx;
+        height: 100rpx;
+        border-radius: $radius-md;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: $color-text-white;
+        flex-shrink: 0;
+
+        &.特级 { background: linear-gradient(135deg, $color-grade-premium 0%, #E05050 100%); }
+        &.一级 { background: linear-gradient(135deg, $color-grade-first 0%, #FF9999 100%); }
+
+        .gbMain {
+          font-size: 40rpx;
+          font-weight: $font-weight-bold;
+          line-height: 1;
+        }
+
+        .gbSub {
+          font-size: 20rpx;
+          opacity: 0.9;
+          margin-top: 4rpx;
+        }
+      }
+
+      .productInfo {
+        flex: 1;
+        min-width: 0;
+
+        .productName {
+          font-size: $font-size-lg;
+          font-weight: $font-weight-semibold;
+          color: $color-text-primary;
+          display: block;
+          margin-bottom: $spacing-sm;
+        }
+
+        .productSpecs {
+          display: flex;
+          flex-wrap: wrap;
+          gap: $spacing-sm;
+
+          .specItem {
+            font-size: $font-size-sm;
+            color: $color-text-secondary;
+
+            .specValue {
+              font-weight: $font-weight-semibold;
+              color: $color-text-primary;
+              margin-left: 4rpx;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .progressSection {
+    margin-bottom: $spacing-xl;
+
+    .sectionTitle {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      margin-bottom: $spacing-lg;
+    }
+
+    .steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 60rpx;
+        right: 60rpx;
+        top: 24rpx;
+        height: 4rpx;
+        background: $color-border;
+        z-index: 0;
+      }
+
+      .step {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+
+        .stepDot {
+          width: 48rpx;
+          height: 48rpx;
+          border-radius: 50%;
+          background: $color-border;
+          color: $color-text-white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: $font-size-sm;
+          font-weight: $font-weight-semibold;
+          margin-bottom: $spacing-sm;
+          transition: all 0.3s ease;
+
+          &.done {
+            background: $color-success;
+          }
+
+          &.current {
+            background: $color-primary;
+            box-shadow: 0 0 0 8rpx rgba(139, 34, 82, 0.15);
+          }
+        }
+
+        .stepName {
+          font-size: $font-size-xs;
+          color: $color-text-tertiary;
+          text-align: center;
+
+          &.active {
+            color: $color-text-primary;
+            font-weight: $font-weight-medium;
+          }
+        }
+      }
+    }
+  }
+
+  .infoSection {
+    .infoRow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: $spacing-md 0;
+      border-bottom: 1rpx solid $color-divider;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .infoLabel {
+        font-size: $font-size-md;
+        color: $color-text-secondary;
+      }
+
+      .infoValue {
+        font-size: $font-size-md;
+        font-weight: $font-weight-medium;
+        color: $color-text-primary;
+
+        &.success { color: $color-success; }
+        &.warning { color: $color-warning; }
+        &.danger { color: $color-error; }
+        &.primary { color: $color-primary; }
+      }
+    }
+  }
+
+  .amountSection {
+    margin-top: $spacing-lg;
+    padding-top: $spacing-lg;
+    border-top: 2rpx dashed $color-border;
+    text-align: right;
+
+    .amountLabel {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+    }
+
+    .amountValue {
+      font-size: 48rpx;
+      font-weight: $font-weight-bold;
+      color: $color-saffron;
+
+      .currency {
+        font-size: $font-size-lg;
+        margin-right: 4rpx;
+      }
+    }
+  }
+}
+
+.singleBottomBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: $color-bg-card;
+  padding: $spacing-md $page-padding;
+  padding-bottom: calc($spacing-md + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
+  display: flex;
+  gap: $spacing-md;
+  z-index: 100;
+
+  .btn {
+    @include button-reset;
+    flex: 1;
+    height: $button-height-lg;
+    border-radius: $radius-button;
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    transition: all $transition-base;
+
+    &:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    &.primary {
+      background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+      color: $color-text-white;
+    }
+
+    &.secondary {
+      background: $color-bg-primary;
+      color: $color-primary;
+      border: 2rpx solid $color-primary;
+    }
+
+    &.ghost {
+      background: $color-bg-hover;
+      color: $color-text-secondary;
+    }
+
+    &.warning {
+      background: linear-gradient(135deg, $color-warning 0%, #FF9A2E 100%);
+      color: $color-text-white;
+    }
+  }
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-lg;
+
+  .filterGroup {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    flex-wrap: wrap;
+
+    .groupLabel {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+      flex-shrink: 0;
+    }
+
+    .filterChip {
+      padding: 8rpx 24rpx;
+      border-radius: $radius-round;
+      font-size: $font-size-sm;
+      background: $color-bg-hover;
+      color: $color-text-secondary;
+      transition: all $transition-base;
+
+      &.active {
+        background: $color-primary;
+        color: $color-text-white;
+        font-weight: $font-weight-medium;
+      }
+
+      &.premium.active {
+        background: linear-gradient(135deg, $color-grade-premium, #E05050);
+      }
+
+      &.first.active {
+        background: linear-gradient(135deg, $color-grade-first, #FF9999);
+      }
+
+      &.paid.active {
+        background: $color-success;
+      }
+
+      &.unpaid.active {
+        background: $color-warning;
+      }
+    }
+  }
+}
+
+.amountBreakdown {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-sm;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-lg;
+
+  .breakItem {
+    text-align: center;
+    padding: $spacing-sm 0;
+
+    &:not(:last-child) {
+      border-right: 1rpx solid $color-divider;
+    }
+
+    .breakValue {
+      display: block;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      margin-bottom: 4rpx;
+
+      &.received { color: $color-success; }
+      &.unpaid { color: $color-warning; }
+      &.shipping { color: $color-info; }
+    }
+
+    .breakLabel {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+    }
+  }
 }
 
 .section {

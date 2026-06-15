@@ -18,7 +18,7 @@ const HomePage: React.FC = () => {
     { icon: '✂️', iconType: 'gold' as const, title: '采花剥丝', path: '/pages/flower-picking/index' },
     { icon: '🔥', iconType: 'primary' as const, title: '烘干分级', path: '/pages/drying-grading/index' },
     { icon: '🌿', iconType: 'agriculture' as const, title: '种球复壮', path: '/pages/rejuvenation-detail/index' },
-    { icon: '📋', iconType: 'info' as const, title: '采摘计件', desc: '工资统计' },
+    { icon: '📋', iconType: 'info' as const, title: '采摘计件', desc: '工资统计', path: '/pages/flower-picking/index?tab=piecework' },
     { icon: '💰', iconType: 'gold' as const, title: '销售结算', path: '/pages/sales-detail/index' },
   ];
 
@@ -58,12 +58,20 @@ const HomePage: React.FC = () => {
 
       <View className={styles.quickActions}>
         <View className={styles.actionCard} onClick={() => Taro.navigateTo({ url: '/pages/flower-picking/index' })}>
-          <Text className={styles.actionTitle}>🌸 今日采摘</Text>
-          <Text className={styles.actionDesc}>进入开花室采摘</Text>
+          <Text className={styles.actionIcon}>🌸</Text>
+          <Text className={styles.actionTitle}>今日采摘</Text>
+          <Text className={styles.actionValue}>
+            2,860<Text className={styles.unit}>朵</Text>
+          </Text>
+          <Text className={styles.actionDesc}>6人作业 · 较昨日 +12%</Text>
         </View>
-        <View className={`${styles.actionCard} ${styles.agriculture}`} onClick={() => Taro.switchTab({ url: '/pages/processing/index' })}>
-          <Text className={styles.actionTitle}>🔥 烘干监控</Text>
-          <Text className={styles.actionDesc}>查看烘干批次状态</Text>
+        <View className={`${styles.actionCard} ${styles.gold}`} onClick={() => Taro.navigateTo({ url: '/pages/flower-picking/index?tab=peel' })}>
+          <Text className={styles.actionIcon}>✂️</Text>
+          <Text className={styles.actionTitle}>今日剥丝</Text>
+          <Text className={styles.actionValue}>
+            142.8<Text className={styles.unit}>g</Text>
+          </Text>
+          <Text className={styles.actionDesc}>特级 38.6g · 一级 104.2g</Text>
         </View>
       </View>
 

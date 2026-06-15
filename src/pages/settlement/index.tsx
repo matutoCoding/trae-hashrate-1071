@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView } from '@tarojs/components';
+import { View, Text, ScrollView, Button } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import classnames from 'classnames';
 import PageHeader from '@/components/PageHeader';
@@ -7,15 +7,25 @@ import StatCard from '@/components/StatCard';
 import styles from './index.module.scss';
 import { settlementStats, pieceWorks, salesOrders } from '@/data/mock';
 
+type WrapupTab = 'piece' | 'order';
+
 const SettlementPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'piece' | 'order'>('piece');
+  const [wrapupTab, setWrapupTab] = useState<WrapupTab>('order');
 
+  const today = '2026-06-16';
   const pendingPiece = pieceWorks.filter(p => p.status === '待结算');
   const pendingAmount = pendingPiece.reduce((s, p) => s + p.amount, 0);
   const monthSales = salesOrders
     .filter(o => o.paymentStatus === '已付款' && o.status !== '已取消')
     .reduce((s, o) => s + o.totalAmount, 0);
   const monthOrders = salesOrders.filter(o => o.status !== '已取消').length;
+
+  const pendingShipOrders = salesOrders.filter(o => o.status === '待发货');
+  const pendingShipAmount = pendingShipOrders.reduce((s, o) => s + o.totalAmount, 0);
+  const todayPendingPiece = pieceWorks.filter(p => p.date === today && p.status === '待结算');
+  const todayPendingAmount = todayPendingPiece.reduce((s, p) => s + p.amount, 0);
+  const wrapupCount = wrapupTab === 'order' ? pendingShipOrders.length : todayPendingPiece.length;
 
   return (
     <ScrollView scrollY className={styles.settlementPage}>
@@ -29,6 +39,117 @@ const SettlementPage: React.FC = () => {
           {settlementStats.map((stat, i) => (
             <StatCard key={i} data={stat} />
           ))}
+        </View>
+      </View>
+
+      <View className={styles.section}>
+        <View className={styles.wrapupSection}>
+          <View className={styles.wrapupTitle}>
+            <Text className={styles.icon}>📌</Text>
+            <Text>今日收尾</Text>
+            {wrapupCount > 0 && <Text className={styles.badge}>{wrapupCount} 项待处理</Text>}
+          </View>
+          <View className={styles.wrapupTabs}>
+            <View
+              className={classnames(styles.wt, wrapupTab === 'order' && styles.active)}
+              onClick={() => setWrapupTab('order')}
+            >
+              待发货订单
+              <Text className={styles.count}>{pendingShipOrders.length}</Text>
+            </View>
+            <View
+              className={classnames(styles.wt, wrapupTab === 'piece' && styles.active)}
+              onClick={() => setWrapupTab('piece')}
+            >
+              未结算工人
+              <Text className={styles.count}>{todayPendingPiece.length}</Text>
+            </View>
+          </View>
+
+          {wrapupTab === 'order' ? (
+            <>
+              <View className={styles.wrapupList}>
+                {pendingShipOrders.length > 0 ? (
+                  pendingShipOrders.map(order => (
+                    <View
+                      key={order.id}
+                      className={styles.wrapupItem}
+                      onClick={() => {
+                        console.log('[Settlement] Open order:', order.orderNo);
+                        Taro.navigateTo({ url: `/pages/sales-detail/index?mode=single&id=${order.id}` });
+                      }}
+                    >
+                      <View className={styles.left}>
+                        <View className={classnames(styles.avatar, styles.order, order.grade === '特级' ? styles.premium : styles.first)}>
+                          {order.grade === '特级' ? '特' : '1'}
+                        </View>
+                        <View className={styles.info}>
+                          <Text className={styles.name}>{order.customer}</Text>
+                          <Text className={styles.sub}>{order.orderNo} · {order.grade} {order.weight}g</Text>
+                        </View>
+                      </View>
+                      <View className={styles.right}>
+                        <Text className={styles.amount}>¥{order.totalAmount.toLocaleString()}</Text>
+                        <Text className={styles.hint}>
+                          {order.paymentStatus === '已付款' ? '✓ 已付款' : '⚠ 待付款'}
+                        </Text>
+                      </View>
+                    </View>
+                  ))
+                ) : (
+                  <View className={styles.emptyTip}>
+                    <Text className={styles.icon}>🎉</Text>
+                    <Text>全部订单已发货</Text>
+                  </View>
+                )}
+              </View>
+              {pendingShipOrders.length > 0 && (
+                <Button
+                  className={styles.settleAllBtn}
+                  onClick={() => Taro.showToast({ title: `批量发货 ${pendingShipOrders.length} 单`, icon: 'success' })}
+                >
+                  📦 批量发货 ({pendingShipOrders.length})
+                </Button>
+              )}
+            </>
+          ) : (
+            <>
+              <View className={styles.wrapupList}>
+                {todayPendingPiece.length > 0 ? (
+                  todayPendingPiece.map(piece => (
+                    <View key={piece.id} className={styles.wrapupItem}>
+                      <View className={styles.left}>
+                        <View className={styles.avatar}>
+                          {piece.workerName.charAt(0)}
+                        </View>
+                        <View className={styles.info}>
+                          <Text className={styles.name}>{piece.workerName}</Text>
+                          <Text className={styles.sub}>{piece.type} · {piece.quantity}{piece.unit}</Text>
+                        </View>
+                      </View>
+                      <View className={styles.right}>
+                        <Text className={styles.amount}>¥{piece.amount.toFixed(0)}</Text>
+                        <Text className={styles.hint}>待结算</Text>
+                      </View>
+                    </View>
+                  ))
+                ) : (
+                  <View className={styles.emptyTip}>
+                    <Text className={styles.icon}>✅</Text>
+                    <Text>今日计件已全部结算</Text>
+                  </View>
+                )}
+              </View>
+              {todayPendingPiece.length > 0 && (
+                <Button
+                  className={styles.settleAllBtn}
+                  onClick={() => Taro.showToast({ title: `批量结算 ¥${todayPendingAmount}`, icon: 'success' })}
+                >
+                  💰 一键结算 (¥{todayPendingAmount})
+                </Button>
+              )}
+            </>
+          )}
         </View>
       </View>
 

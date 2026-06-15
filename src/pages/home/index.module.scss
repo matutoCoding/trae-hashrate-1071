@@ -62,6 +62,8 @@
     color: $color-text-white;
     box-shadow: $shadow-card;
     transition: all $transition-base;
+    position: relative;
+    overflow: hidden;
 
     &:active {
       transform: scale(0.98);
@@ -72,16 +74,45 @@
       background: linear-gradient(135deg, $color-agriculture 0%, #73d13d 100%);
     }
 
+    &.gold {
+      background: linear-gradient(135deg, $color-gold 0%, #FFC53D 100%);
+    }
+
+    .actionIcon {
+      position: absolute;
+      right: $spacing-lg;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 96rpx;
+      opacity: 0.2;
+    }
+
     .actionTitle {
-      font-size: $font-size-lg;
-      font-weight: $font-weight-semibold;
+      font-size: $font-size-md;
+      font-weight: $font-weight-medium;
       display: block;
+      margin-bottom: $spacing-sm;
+      opacity: 0.95;
+    }
+
+    .actionValue {
+      font-size: 56rpx;
+      font-weight: $font-weight-bold;
+      display: block;
+      line-height: 1.2;
       margin-bottom: $spacing-xs;
+
+      .unit {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-normal;
+        margin-left: 4rpx;
+        opacity: 0.9;
+      }
     }
 
     .actionDesc {
-      font-size: $font-size-sm;
-      opacity: 0.9;
+      font-size: $font-size-xs;
+      opacity: 0.85;
     }
   }
 }
