@@ -1,0 +1,245 @@
+@use '@/styles/variables.scss' as *;
+
+.fieldPage {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: $spacing-xl;
+}
+
+.section {
+  padding: $spacing-lg $page-padding;
+}
+
+.sectionTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  .title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  .more {
+    font-size: $font-size-sm;
+    color: $color-primary;
+  }
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-sm;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+
+  .statItem {
+    text-align: center;
+
+    .value {
+      display: block;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+      margin-bottom: 4rpx;
+    }
+
+    .label {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+    }
+
+    &.success .value { color: $color-success; }
+    &.warning .value { color: $color-warning; }
+    &.danger .value { color: $color-error; }
+  }
+}
+
+.fieldList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.fieldCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+
+  .fieldHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-md;
+
+    .fieldName {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+
+    .status {
+      padding: 6rpx 20rpx;
+      border-radius: $radius-round;
+      font-size: $font-size-xs;
+
+      &.生长期 { background: rgba(82, 196, 26, 0.1); color: $color-agriculture; }
+      &.休眠期 { background: rgba(134, 144, 156, 0.1); color: $color-text-tertiary; }
+      &.收获期 { background: rgba(250, 173, 20, 0.1); color: $color-gold; }
+    }
+  }
+
+  .fieldArea {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: 4rpx 16rpx;
+    background: $color-bg-primary;
+    color: $color-primary;
+    font-size: $font-size-sm;
+    border-radius: $radius-xs;
+    margin-bottom: $spacing-md;
+  }
+
+  .bulbStats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-sm;
+    padding: $spacing-md;
+    background: $color-bg-hover;
+    border-radius: $radius-md;
+    margin-bottom: $spacing-md;
+
+    .bsItem {
+      text-align: center;
+
+      .bsValue {
+        display: block;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+        margin-bottom: 4rpx;
+      }
+
+      .bsLabel {
+        font-size: 20rpx;
+        color: $color-text-tertiary;
+      }
+
+      &.mother .bsValue { color: $color-primary; }
+      &.daughter .bsValue { color: $color-gold; }
+      &.rotten .bsValue { color: $color-error; }
+      &.diseased .bsValue { color: $color-warning; }
+    }
+  }
+
+  .lossBar {
+    margin-bottom: $spacing-md;
+
+    .lossHeader {
+      display: flex;
+      justify-content: space-between;
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      margin-bottom: $spacing-sm;
+
+      .lossRate {
+        color: $color-error;
+        font-weight: $font-weight-semibold;
+      }
+    }
+
+    .barWrap {
+      height: 16rpx;
+      background: $color-bg-hover;
+      border-radius: $radius-round;
+      overflow: hidden;
+      display: flex;
+
+      .rottenBar {
+        background: $color-error;
+        height: 100%;
+      }
+
+      .diseasedBar {
+        background: $color-warning;
+        height: 100%;
+      }
+
+      .healthyBar {
+        background: $color-agriculture;
+        height: 100%;
+      }
+    }
+
+    .legend {
+      display: flex;
+      justify-content: space-between;
+      margin-top: $spacing-xs;
+      font-size: 20rpx;
+
+      .legendItem {
+        display: flex;
+        align-items: center;
+        gap: 8rpx;
+        color: $color-text-tertiary;
+
+        .dot {
+          width: 16rpx;
+          height: 16rpx;
+          border-radius: 4rpx;
+        }
+
+        .healthy { background: $color-agriculture; }
+        .rotten { background: $color-error; }
+        .diseased { background: $color-warning; }
+      }
+    }
+  }
+
+  .fieldFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: $spacing-md;
+    border-top: 1rpx solid $color-divider;
+
+    .meta {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+
+    .actions {
+      display: flex;
+      gap: $spacing-sm;
+
+      .actionBtn {
+        @include button-reset;
+        padding: 8rpx 24rpx;
+        border-radius: $radius-button;
+        font-size: $font-size-sm;
+        transition: all $transition-base;
+
+        &:active {
+          transform: scale(0.96);
+        }
+
+        &.primary {
+          background: $color-primary;
+          color: $color-text-white;
+        }
+
+        &.secondary {
+          background: $color-bg-primary;
+          color: $color-primary;
+        }
+      }
+    }
+  }
+}

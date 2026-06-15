@@ -1,0 +1,94 @@
+@use '@/styles/variables.scss' as *;
+
+.taskItem {
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $spacing-sm;
+
+    .title {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      flex: 1;
+      @include text-ellipsis;
+    }
+
+    .priority {
+      padding: 4rpx 16rpx;
+      border-radius: $radius-xs;
+      font-size: $font-size-xs;
+      margin-left: $spacing-sm;
+      flex-shrink: 0;
+
+      &.high {
+        background: rgba(245, 63, 63, 0.1);
+        color: $color-error;
+      }
+
+      &.medium {
+        background: rgba(255, 125, 0, 0.1);
+        color: $color-warning;
+      }
+
+      &.low {
+        background: rgba(0, 180, 42, 0.1);
+        color: $color-success;
+      }
+    }
+  }
+
+  .description {
+    font-size: $font-size-md;
+    color: $color-text-secondary;
+    line-height: $line-height-normal;
+    margin-bottom: $spacing-md;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .meta {
+      display: flex;
+      gap: $spacing-lg;
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+
+      .item {
+        display: flex;
+        align-items: center;
+        gap: $spacing-xs;
+      }
+    }
+
+    .status {
+      padding: 8rpx 24rpx;
+      border-radius: $radius-round;
+      font-size: $font-size-sm;
+
+      &.pending {
+        background: rgba(255, 125, 0, 0.1);
+        color: $color-warning;
+      }
+
+      &.progress {
+        background: rgba(22, 93, 255, 0.1);
+        color: $color-info;
+      }
+
+      &.done {
+        background: rgba(0, 180, 42, 0.1);
+        color: $color-success;
+      }
+    }
+  }
+}

@@ -1,0 +1,305 @@
+@use '@/styles/variables.scss' as *;
+
+.rejDetailPage {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: $spacing-xl;
+}
+
+.section {
+  padding: $spacing-lg $page-padding;
+}
+
+.sectionTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  .title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  .more {
+    font-size: $font-size-sm;
+    color: $color-primary;
+  }
+}
+
+.batchTabs {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+  overflow-x: auto;
+  padding-bottom: $spacing-xs;
+
+  .batchTab {
+    padding: $spacing-sm $spacing-lg;
+    background: $color-bg-card;
+    border-radius: $radius-button;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    white-space: nowrap;
+    box-shadow: $shadow-card;
+    transition: all $transition-base;
+
+    &.active {
+      background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+      color: $color-text-white;
+      font-weight: $font-weight-semibold;
+    }
+  }
+}
+
+.overviewCard {
+  background: linear-gradient(135deg, $color-agriculture 0%, #73d13d 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  color: $color-text-white;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+
+  .batchHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $spacing-xl;
+
+    .batchNo {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      display: block;
+      margin-bottom: 4rpx;
+    }
+
+    .startDate {
+      font-size: $font-size-sm;
+      opacity: 0.9;
+    }
+
+    .status {
+      padding: 8rpx 24rpx;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: $radius-round;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+    }
+  }
+
+  .overviewStats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-md;
+
+    .statItem {
+      text-align: center;
+
+      .value {
+        display: block;
+        font-size: $font-size-xxl;
+        font-weight: $font-weight-bold;
+        margin-bottom: 4rpx;
+      }
+
+      .label {
+        font-size: $font-size-xs;
+        opacity: 0.9;
+      }
+    }
+  }
+}
+
+.stageTimeline {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xl $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+
+  .timelineTitle {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-xl;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+
+    .icon {
+      font-size: $font-size-xl;
+    }
+  }
+
+  .timeline {
+    position: relative;
+
+    .stageItem {
+      position: relative;
+      padding-left: 80rpx;
+      padding-bottom: $spacing-xl;
+
+      &:last-child {
+        padding-bottom: 0;
+
+        .timelineLine {
+          display: none;
+        }
+      }
+
+      .stageIndex {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 56rpx;
+        height: 56rpx;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: $font-size-md;
+        font-weight: $font-weight-bold;
+        z-index: 2;
+        background: $color-border;
+        color: $color-text-tertiary;
+        transition: all 0.3s ease;
+
+        &.done {
+          background: $color-success;
+          color: $color-text-white;
+        }
+
+        &.progress {
+          background: $color-primary;
+          color: $color-text-white;
+          box-shadow: 0 0 0 8rpx rgba(139, 34, 82, 0.15);
+          animation: pulse 2s ease-in-out infinite;
+        }
+
+        &.pending {
+          background: $color-bg-hover;
+          color: $color-text-tertiary;
+          border: 2rpx dashed $color-border;
+        }
+      }
+
+      @keyframes pulse {
+        0%, 100% { box-shadow: 0 0 0 8rpx rgba(139, 34, 82, 0.15); }
+        50% { box-shadow: 0 0 0 16rpx rgba(139, 34, 82, 0.08); }
+      }
+
+      .timelineLine {
+        position: absolute;
+        left: 27rpx;
+        top: 56rpx;
+        bottom: 0;
+        width: 2rpx;
+        background: $color-divider;
+        z-index: 1;
+
+        &.done {
+          background: $color-success;
+        }
+      }
+
+      .stageContent {
+        background: $color-bg-hover;
+        border-radius: $radius-md;
+        padding: $spacing-lg;
+        transition: all 0.3s ease;
+
+        &.done {
+          background: rgba(0, 180, 42, 0.06);
+        }
+
+        &.progress {
+          background: $color-bg-primary;
+          border: 2rpx solid rgba(139, 34, 82, 0.2);
+        }
+
+        .stageHeader {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: $spacing-sm;
+
+          .stageName {
+            font-size: $font-size-lg;
+            font-weight: $font-weight-semibold;
+            color: $color-text-primary;
+          }
+
+          .statusTag {
+            padding: 4rpx 16rpx;
+            border-radius: $radius-xs;
+            font-size: $font-size-xs;
+            font-weight: $font-weight-medium;
+            white-space: nowrap;
+
+            &.done { background: rgba(0, 180, 42, 0.1); color: $color-success; }
+            &.progress { background: rgba(139, 34, 82, 0.1); color: $color-primary; }
+            &.pending { background: rgba(134, 144, 156, 0.1); color: $color-text-tertiary; }
+          }
+        }
+
+        .stageDesc {
+          font-size: $font-size-md;
+          color: $color-text-secondary;
+          line-height: $line-height-normal;
+          margin-bottom: $spacing-sm;
+        }
+
+        .stageDate {
+          display: flex;
+          justify-content: space-between;
+          font-size: $font-size-xs;
+          color: $color-text-tertiary;
+        }
+      }
+    }
+  }
+}
+
+.detailCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+
+  .detailTitle {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-md;
+  }
+
+  .detailRows {
+    .detailRow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: $spacing-md 0;
+      border-bottom: 1rpx solid $color-divider;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .rowLabel {
+        font-size: $font-size-md;
+        color: $color-text-secondary;
+      }
+
+      .rowValue {
+        font-size: $font-size-md;
+        font-weight: $font-weight-medium;
+        color: $color-text-primary;
+
+        &.success { color: $color-success; }
+        &.warning { color: $color-warning; }
+        &.primary { color: $color-primary; }
+      }
+    }
+  }
+}

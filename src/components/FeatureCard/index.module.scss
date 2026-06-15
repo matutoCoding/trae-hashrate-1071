@@ -1,0 +1,65 @@
+@use '@/styles/variables.scss' as *;
+
+.featureCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-sm;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+
+  .iconBox {
+    width: 96rpx;
+    height: 96rpx;
+    border-radius: $radius-md;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48rpx;
+    margin-bottom: $spacing-xs;
+
+    &.primary {
+      background: rgba(139, 34, 82, 0.12);
+      color: $color-primary;
+    }
+
+    &.agriculture {
+      background: rgba(82, 196, 26, 0.12);
+      color: $color-agriculture;
+    }
+
+    &.gold {
+      background: rgba(250, 173, 20, 0.12);
+      color: $color-gold;
+    }
+
+    &.info {
+      background: rgba(22, 93, 255, 0.12);
+      color: $color-info;
+    }
+
+    &.saffron {
+      background: rgba(196, 30, 58, 0.12);
+      color: $color-saffron;
+    }
+  }
+
+  .title {
+    font-size: $font-size-md;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+  }
+
+  .desc {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+  }
+}

@@ -1,0 +1,186 @@
+@use '@/styles/variables.scss' as *;
+
+.plantingPage {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 120rpx;
+}
+
+.section {
+  padding: $spacing-lg $page-padding;
+}
+
+.sectionTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  .title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  .more {
+    font-size: $font-size-sm;
+    color: $color-primary;
+  }
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+.roomList {
+  margin-top: $spacing-md;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.roomCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+
+  .roomHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-md;
+
+    .roomName {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+
+    .status {
+      padding: 6rpx 20rpx;
+      border-radius: $radius-round;
+      font-size: $font-size-xs;
+
+      &.催花期 { background: rgba(22, 93, 255, 0.1); color: $color-info; }
+      &.现蕾期 { background: rgba(250, 173, 20, 0.1); color: $color-gold; }
+      &.开花期 { background: rgba(196, 30, 58, 0.1); color: $color-saffron; }
+      &.采收期 { background: rgba(82, 196, 26, 0.1); color: $color-agriculture; }
+    }
+  }
+
+  .envGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-md;
+    margin-bottom: $spacing-md;
+
+    .envItem {
+      text-align: center;
+
+      .envValue {
+        display: block;
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $color-primary;
+        margin-bottom: 4rpx;
+      }
+
+      .envLabel {
+        font-size: $font-size-xs;
+        color: $color-text-tertiary;
+      }
+    }
+  }
+
+  .roomInfo {
+    display: flex;
+    justify-content: space-between;
+    padding-top: $spacing-md;
+    border-top: 1rpx solid $color-divider;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+}
+
+.fieldList {
+  margin-top: $spacing-md;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.fieldCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+
+  .fieldHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-md;
+
+    .fieldName {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+
+    .status {
+      padding: 6rpx 20rpx;
+      border-radius: $radius-round;
+      font-size: $font-size-xs;
+
+      &.生长期 { background: rgba(82, 196, 26, 0.1); color: $color-agriculture; }
+      &.休眠期 { background: rgba(134, 144, 156, 0.1); color: $color-text-tertiary; }
+      &.收获期 { background: rgba(250, 173, 20, 0.1); color: $color-gold; }
+    }
+  }
+
+  .statsRow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+
+    .statItem {
+      text-align: center;
+
+      .value {
+        display: block;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+        margin-bottom: 4rpx;
+      }
+
+      .label {
+        font-size: $font-size-xs;
+        color: $color-text-tertiary;
+      }
+
+      &.danger .value {
+        color: $color-error;
+      }
+    }
+  }
+
+  .fieldFooter {
+    display: flex;
+    justify-content: space-between;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+}

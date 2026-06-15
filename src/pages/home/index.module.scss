@@ -1,0 +1,87 @@
+@use '@/styles/variables.scss' as *;
+
+.homePage {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 120rpx;
+}
+
+.section {
+  padding: $spacing-lg $page-padding;
+
+  .sectionTitle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-md;
+
+    .title {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+
+    .more {
+      font-size: $font-size-sm;
+      color: $color-primary;
+    }
+  }
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+  margin-top: -48rpx;
+  padding: 0 $page-padding;
+  position: relative;
+  z-index: 2;
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-md;
+}
+
+.taskList {
+  padding: 0 $page-padding;
+}
+
+.quickActions {
+  display: flex;
+  gap: $spacing-md;
+  padding: 0 $page-padding;
+  margin-top: $spacing-md;
+
+  .actionCard {
+    flex: 1;
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    border-radius: $radius-lg;
+    padding: $spacing-xl $spacing-lg;
+    color: $color-text-white;
+    box-shadow: $shadow-card;
+    transition: all $transition-base;
+
+    &:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    &.agriculture {
+      background: linear-gradient(135deg, $color-agriculture 0%, #73d13d 100%);
+    }
+
+    .actionTitle {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      display: block;
+      margin-bottom: $spacing-xs;
+    }
+
+    .actionDesc {
+      font-size: $font-size-sm;
+      opacity: 0.9;
+    }
+  }
+}

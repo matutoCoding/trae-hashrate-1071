@@ -1,0 +1,391 @@
+@use '@/styles/variables.scss' as *;
+
+.salesPage {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: $spacing-xl;
+}
+
+.section {
+  padding: $spacing-lg $page-padding;
+}
+
+.sectionTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  .title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  .more {
+    font-size: $font-size-sm;
+    color: $color-primary;
+  }
+}
+
+.summaryCard {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  color: $color-text-white;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+
+  .summaryLabel {
+    font-size: $font-size-sm;
+    opacity: 0.9;
+    margin-bottom: $spacing-sm;
+    display: block;
+  }
+
+  .summaryAmount {
+    font-size: 64rpx;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-xl;
+    display: block;
+  }
+
+  .summaryGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-sm;
+
+    .item {
+      text-align: center;
+
+      .value {
+        display: block;
+        font-size: $font-size-xl;
+        font-weight: $font-weight-semibold;
+        margin-bottom: 4rpx;
+      }
+
+      .label {
+        font-size: 20rpx;
+        opacity: 0.85;
+      }
+    }
+  }
+}
+
+.tabs {
+  display: flex;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xs;
+  margin-bottom: $spacing-lg;
+  box-shadow: $shadow-card;
+  overflow-x: auto;
+
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: $spacing-md $spacing-sm;
+    font-size: $font-size-md;
+    color: $color-text-secondary;
+    border-radius: $radius-md;
+    transition: all $transition-base;
+    white-space: nowrap;
+
+    &.active {
+      background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+      color: $color-text-white;
+      font-weight: $font-weight-semibold;
+    }
+  }
+}
+
+.orderList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.orderCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.99);
+  }
+
+  .orderHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-md;
+    padding-bottom: $spacing-md;
+    border-bottom: 1rpx solid $color-divider;
+
+    .orderLeft {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+
+      .orderNo {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        font-family: monospace;
+      }
+
+      .copyBtn {
+        font-size: 20rpx;
+        padding: 2rpx 12rpx;
+        background: $color-bg-hover;
+        color: $color-text-tertiary;
+        border-radius: $radius-xs;
+      }
+    }
+
+    .status {
+      padding: 6rpx 20rpx;
+      border-radius: $radius-round;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-medium;
+
+      &.待发货 { background: rgba(22, 93, 255, 0.1); color: $color-info; }
+      &.已发货 { background: rgba(250, 173, 20, 0.1); color: $color-gold; }
+      &.已完成 { background: rgba(0, 180, 42, 0.1); color: $color-success; }
+      &.已取消 { background: rgba(134, 144, 156, 0.1); color: $color-text-tertiary; }
+    }
+  }
+
+  .orderBody {
+    display: flex;
+    gap: $spacing-lg;
+    margin-bottom: $spacing-md;
+
+    .gradeBadge {
+      width: 112rpx;
+      height: 112rpx;
+      border-radius: $radius-md;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: $color-text-white;
+      flex-shrink: 0;
+
+      &.特级 { background: linear-gradient(135deg, $color-grade-premium 0%, #E05050 100%); }
+      &.一级 { background: linear-gradient(135deg, $color-grade-first 0%, #FF9999 100%); }
+
+      .gbMain {
+        font-size: 48rpx;
+        font-weight: $font-weight-bold;
+        line-height: 1;
+      }
+
+      .gbSub {
+        font-size: 20rpx;
+        opacity: 0.9;
+        margin-top: 4rpx;
+      }
+    }
+
+    .orderInfo {
+      flex: 1;
+      min-width: 0;
+
+      .customer {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+        @include text-ellipsis;
+        display: block;
+        margin-bottom: $spacing-sm;
+      }
+
+      .specs {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        margin-bottom: $spacing-xs;
+        display: block;
+      }
+
+      .priceRow {
+        font-size: $font-size-sm;
+        color: $color-text-tertiary;
+
+        .unitPrice {
+          color: $color-primary;
+          font-weight: $font-weight-medium;
+        }
+      }
+    }
+  }
+
+  .paymentRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-md;
+    background: $color-bg-hover;
+    border-radius: $radius-md;
+    margin-bottom: $spacing-md;
+
+    .paymentLabel {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+
+      .icon {
+        font-size: $font-size-md;
+      }
+    }
+
+    .paymentStatus {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+
+      &.已付款 { color: $color-success; }
+      &.待付款 { color: $color-warning; }
+    }
+  }
+
+  .orderFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: $spacing-md;
+    border-top: 1rpx solid $color-divider;
+
+    .footerLeft {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+
+    .totalAmount {
+      font-size: $font-size-xxl;
+      font-weight: $font-weight-bold;
+      color: $color-saffron;
+
+      .currency {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-normal;
+        margin-right: 4rpx;
+      }
+    }
+  }
+
+  .actionBar {
+    display: flex;
+    gap: $spacing-sm;
+    margin-top: $spacing-md;
+    padding-top: $spacing-md;
+    border-top: 1rpx solid $color-divider;
+
+    .actionBtn {
+      @include button-reset;
+      flex: 1;
+      height: $button-height-md;
+      border-radius: $radius-button;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      transition: all $transition-base;
+
+      &:active {
+        transform: scale(0.98);
+      }
+
+      &.primary {
+        background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+        color: $color-text-white;
+      }
+
+      &.secondary {
+        background: $color-bg-primary;
+        color: $color-primary;
+      }
+
+      &.ghost {
+        background: $color-bg-hover;
+        color: $color-text-secondary;
+      }
+    }
+  }
+}
+
+.salesChart {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-top: $spacing-md;
+
+  .chartTitle {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-lg;
+  }
+
+  .dayBars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 240rpx;
+    padding: 0 $spacing-sm;
+    margin-bottom: $spacing-md;
+
+    .dayBar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 64rpx;
+      height: 100%;
+      justify-content: flex-end;
+
+      .barValue {
+        font-size: 20rpx;
+        color: $color-text-tertiary;
+        margin-bottom: $spacing-xs;
+      }
+
+      .barFill {
+        width: 100%;
+        background: linear-gradient(180deg, $color-primary-light 0%, $color-primary 100%);
+        border-radius: $radius-sm $radius-sm 4rpx 4rpx;
+        transition: height 0.5s ease;
+        min-height: 8rpx;
+      }
+
+      .barLabel {
+        font-size: 20rpx;
+        color: $color-text-tertiary;
+        margin-top: $spacing-xs;
+      }
+    }
+  }
+
+  .chartLegend {
+    display: flex;
+    justify-content: space-around;
+    padding-top: $spacing-md;
+    border-top: 1rpx solid $color-divider;
+
+    .legendItem {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+
+      .dot {
+        width: 20rpx;
+        height: 20rpx;
+        border-radius: 4rpx;
+        background: $color-primary;
+      }
+    }
+  }
+}

@@ -1,0 +1,226 @@
+@use '@/styles/variables.scss' as *;
+
+.gradingPage {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: $spacing-xl;
+}
+
+.section {
+  padding: $spacing-lg $page-padding;
+}
+
+.sectionTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  .title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+}
+
+.gradeChart {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+
+  .chartTitle {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-lg;
+  }
+
+  .gradeBarList {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+  }
+
+  .gradeBar {
+    .gradeHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: $spacing-sm;
+
+      .gradeName {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+
+        .gradeBadge {
+          width: 48rpx;
+          height: 48rpx;
+          border-radius: $radius-sm;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: $font-size-sm;
+          font-weight: $font-weight-bold;
+          color: $color-text-white;
+
+          &.特级 { background: linear-gradient(135deg, #8B2252, #B3446C); }
+          &.一级 { background: linear-gradient(135deg, #C41E3A, #E05050); }
+          &.二级 { background: linear-gradient(135deg, #FAAD14, #FFC53D); }
+          &.三级 { background: linear-gradient(135deg, #52C41A, #73D13D); }
+        }
+
+        .name {
+          font-size: $font-size-md;
+          font-weight: $font-weight-semibold;
+          color: $color-text-primary;
+        }
+
+        .diameter {
+          font-size: $font-size-xs;
+          color: $color-text-tertiary;
+        }
+      }
+
+      .gradeCount {
+        font-size: $font-size-md;
+        font-weight: $font-weight-semibold;
+        color: $color-primary;
+      }
+    }
+
+    .barWrap {
+      height: 24rpx;
+      background: $color-bg-hover;
+      border-radius: $radius-round;
+      overflow: hidden;
+      margin-bottom: $spacing-xs;
+
+      .barFill {
+        height: 100%;
+        border-radius: $radius-round;
+        transition: width 0.5s ease;
+
+        &.特级 { background: linear-gradient(90deg, #8B2252, #B3446C); }
+        &.一级 { background: linear-gradient(90deg, #C41E3A, #E05050); }
+        &.二级 { background: linear-gradient(90deg, #FAAD14, #FFC53D); }
+        &.三级 { background: linear-gradient(90deg, #52C41A, #73D13D); }
+      }
+    }
+
+    .gradeWeight {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+    }
+  }
+}
+
+.recordList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.recordCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+
+  .recordHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-md;
+
+    .gradeBadge {
+      padding: 6rpx 20rpx;
+      border-radius: $radius-round;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-text-white;
+
+      &.特级 { background: linear-gradient(135deg, #8B2252, #B3446C); }
+      &.一级 { background: linear-gradient(135deg, #C41E3A, #E05050); }
+      &.二级 { background: linear-gradient(135deg, #FAAD14, #FFC53D); color: $color-text-primary; }
+      &.三级 { background: linear-gradient(135deg, #52C41A, #73D13D); }
+    }
+
+    .date {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+  }
+
+  .recordStats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-md;
+    padding: $spacing-md;
+    background: $color-bg-primary;
+    border-radius: $radius-md;
+    margin-bottom: $spacing-sm;
+
+    .stat {
+      text-align: center;
+
+      .value {
+        display: block;
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $color-primary;
+      }
+
+      .label {
+        font-size: $font-size-xs;
+        color: $color-text-secondary;
+      }
+    }
+  }
+
+  .recordFooter {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+}
+
+.actionBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: $color-bg-card;
+  padding: $spacing-md $page-padding;
+  padding-bottom: calc($spacing-md + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.08);
+  display: flex;
+  gap: $spacing-md;
+
+  .btn {
+    @include button-reset;
+    flex: 1;
+    height: $button-height-lg;
+    border-radius: $radius-button;
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    transition: all $transition-base;
+
+    &:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    &.primary {
+      background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+      color: $color-text-white;
+    }
+
+    &.secondary {
+      background: $color-bg-primary;
+      color: $color-primary;
+      border: 2rpx solid $color-primary;
+    }
+  }
+}

@@ -1,0 +1,293 @@
+@use '@/styles/variables.scss' as *;
+
+.floweringPage {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: $spacing-xl;
+}
+
+.section {
+  padding: $spacing-lg $page-padding;
+}
+
+.sectionTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  .title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  .more {
+    font-size: $font-size-sm;
+    color: $color-primary;
+  }
+}
+
+.roomGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+.roomCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .roomHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $spacing-md;
+
+    .roomName {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+
+    .status {
+      padding: 4rpx 12rpx;
+      border-radius: $radius-xs;
+      font-size: 20rpx;
+
+      &.催花期 { background: rgba(22, 93, 255, 0.1); color: $color-info; }
+      &.现蕾期 { background: rgba(250, 173, 20, 0.1); color: $color-gold; }
+      &.开花期 { background: rgba(196, 30, 58, 0.1); color: $color-saffron; }
+      &.采收期 { background: rgba(82, 196, 26, 0.1); color: $color-agriculture; }
+    }
+  }
+
+  .envDisplay {
+    display: flex;
+    justify-content: space-between;
+    padding: $spacing-md;
+    background: $color-bg-primary;
+    border-radius: $radius-md;
+    margin-bottom: $spacing-sm;
+
+    .envItem {
+      text-align: center;
+      flex: 1;
+
+      .envIcon {
+        font-size: 32rpx;
+        display: block;
+        margin-bottom: 4rpx;
+      }
+
+      .envValue {
+        display: block;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        color: $color-primary;
+      }
+
+      .envLabel {
+        font-size: 20rpx;
+        color: $color-text-tertiary;
+      }
+    }
+  }
+
+  .roomMeta {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.envPanel {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-top: $spacing-md;
+
+  .panelTitle {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-lg;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .roomTag {
+      font-size: $font-size-sm;
+      color: $color-primary;
+      background: $color-bg-primary;
+      padding: 4rpx 16rpx;
+      border-radius: $radius-xs;
+    }
+  }
+
+  .controlSection {
+    margin-bottom: $spacing-lg;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .controlHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: $spacing-md;
+
+      .controlLabel {
+        font-size: $font-size-md;
+        color: $color-text-secondary;
+      }
+
+      .controlValue {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $color-primary;
+      }
+    }
+
+    .sliderWrap {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+
+      .slider {
+        flex: 1;
+        height: 16rpx;
+        background: $color-bg-hover;
+        border-radius: $radius-round;
+        position: relative;
+        overflow: visible;
+
+        .sliderFill {
+          height: 100%;
+          background: linear-gradient(90deg, $color-primary, $color-primary-light);
+          border-radius: $radius-round;
+        }
+
+        .sliderThumb {
+          position: absolute;
+          top: 50%;
+          width: 36rpx;
+          height: 36rpx;
+          background: $color-bg-card;
+          border: 4rpx solid $color-primary;
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+          box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+        }
+      }
+
+      .controls {
+        display: flex;
+        gap: $spacing-sm;
+
+        .ctrlBtn {
+          @include button-reset;
+          width: 56rpx;
+          height: 56rpx;
+          border-radius: 50%;
+          background: $color-bg-hover;
+          font-size: $font-size-lg;
+          color: $color-text-primary;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &:active {
+            background: $color-bg-primary;
+          }
+        }
+      }
+    }
+
+    .presetBtns {
+      display: flex;
+      gap: $spacing-sm;
+      margin-top: $spacing-md;
+
+      .presetBtn {
+        @include button-reset;
+        flex: 1;
+        height: 64rpx;
+        border-radius: $radius-md;
+        background: $color-bg-hover;
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        transition: all $transition-base;
+
+        &.active {
+          background: $color-bg-primary;
+          color: $color-primary;
+          font-weight: $font-weight-semibold;
+        }
+
+        &:active {
+          opacity: 0.9;
+        }
+      }
+    }
+  }
+}
+
+.trayList {
+  margin-top: $spacing-md;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.trayCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .trayInfo {
+    .trayNo {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      display: block;
+      margin-bottom: 4rpx;
+    }
+
+    .trayMeta {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+  }
+
+  .trayStats {
+    text-align: right;
+
+    .statValue {
+      display: block;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+    }
+
+    .statLabel {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+    }
+  }
+}

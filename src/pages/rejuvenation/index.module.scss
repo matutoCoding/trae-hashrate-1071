@@ -1,0 +1,215 @@
+@use '@/styles/variables.scss' as *;
+
+.rejuvenationPage {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 120rpx;
+}
+
+.section {
+  padding: $spacing-lg $page-padding;
+}
+
+.sectionTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  .title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  .more {
+    font-size: $font-size-sm;
+    color: $color-primary;
+  }
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+.taskList {
+  margin-top: $spacing-md;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.taskCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.99);
+  }
+
+  .taskHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-md;
+
+    .batchNo {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      font-family: monospace;
+    }
+
+    .status {
+      padding: 6rpx 20rpx;
+      border-radius: $radius-round;
+      font-size: $font-size-xs;
+
+      &.处理中 { background: rgba(22, 93, 255, 0.1); color: $color-info; }
+      &.已完成 { background: rgba(0, 180, 42, 0.1); color: $color-success; }
+    }
+  }
+
+  .taskInfo {
+    display: flex;
+    justify-content: space-between;
+    padding: $spacing-md;
+    background: $color-bg-primary;
+    border-radius: $radius-md;
+    margin-bottom: $spacing-lg;
+
+    .infoItem {
+      text-align: center;
+      flex: 1;
+
+      .value {
+        display: block;
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $color-primary;
+      }
+
+      .label {
+        font-size: $font-size-xs;
+        color: $color-text-secondary;
+      }
+    }
+  }
+
+  .stages {
+    .stageItem {
+      position: relative;
+      padding-left: 48rpx;
+      padding-bottom: $spacing-lg;
+
+      &:last-child {
+        padding-bottom: 0;
+
+        .stageLine {
+          display: none;
+        }
+      }
+
+      .stageDot {
+        position: absolute;
+        left: 0;
+        top: 8rpx;
+        width: 32rpx;
+        height: 32rpx;
+        border-radius: 50%;
+        background: $color-border;
+        z-index: 2;
+
+        &.done { background: $color-success; }
+        &.progress { background: $color-primary; box-shadow: 0 0 0 6rpx rgba(139, 34, 82, 0.15); }
+        &.pending { background: $color-border; }
+      }
+
+      .stageLine {
+        position: absolute;
+        left: 15rpx;
+        top: 40rpx;
+        bottom: 0;
+        width: 2rpx;
+        background: $color-border;
+      }
+
+      .stageContent {
+        .stageName {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 4rpx;
+
+          .name {
+            font-size: $font-size-md;
+            font-weight: $font-weight-semibold;
+            color: $color-text-primary;
+          }
+
+          .stageStatus {
+            font-size: $font-size-xs;
+            padding: 2rpx 12rpx;
+            border-radius: $radius-xs;
+
+            &.done { background: rgba(0, 180, 42, 0.1); color: $color-success; }
+            &.progress { background: rgba(139, 34, 82, 0.1); color: $color-primary; }
+            &.pending { background: rgba(134, 144, 156, 0.1); color: $color-text-tertiary; }
+          }
+        }
+
+        .stageDesc {
+          font-size: $font-size-sm;
+          color: $color-text-secondary;
+          margin-bottom: 4rpx;
+        }
+
+        .stageDate {
+          font-size: $font-size-xs;
+          color: $color-text-tertiary;
+        }
+      }
+    }
+  }
+}
+
+.fieldStats {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-top: $spacing-md;
+
+  .statRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-md 0;
+    border-bottom: 1rpx solid $color-divider;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .statLabel {
+      font-size: $font-size-md;
+      color: $color-text-secondary;
+    }
+
+    .statValue {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+
+      &.success { color: $color-success; }
+      &.warning { color: $color-warning; }
+      &.danger { color: $color-error; }
+    }
+  }
+}
